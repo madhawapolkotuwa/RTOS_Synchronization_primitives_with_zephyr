@@ -73,7 +73,9 @@ cmake --build build -t menuconfig
 
 ## 4. Flash and monitor
 
-Connect the board's **ST-LINK USB port (CN16)** to your computer. Inside the container, `west flash` uses **OpenOCD**, which comes with the Zephyr SDK. The board's own default, STM32CubeProgrammer, cannot be redistributed in an image.
+Connect the board's **ST-LINK USB port (CN16)** to your computer. Inside the container, `west flash` uses **OpenOCD**, which comes with the Zephyr SDK. The board's own default, STM32CubeProgrammer, cannot be redistributed in an image.  
+
+>> recommend: [macOS, or any host without USB pass-through](#macos-or-any-host-without-usb-pass-through)
 
 ```bash
 cd <project_name>
@@ -122,10 +124,13 @@ While the ST-LINK is attached to WSL, Windows cannot see it: there is no `DIS_F7
 Docker Desktop on macOS cannot pass USB devices into a container. Build in the container, then flash from the host using either method:
 
 - **Drag and drop:** copy `<project_name>/build/zephyr/zephyr.bin` onto the `DIS_F769NI` drive. The board programs itself and resets.
+
+or
+- **Navigate to project directory on host PC**. and Use `STM32_Programmer_CLI` to flash the board. 
 - **STM32CubeProgrammer** (free download from st.com). It includes the ST-LINK driver and the `STM32_Programmer_CLI` command-line tool:
 
   ```sh
-  STM32_Programmer_CLI -c port=SWD mode=UR -w <project_name>/build/zephyr/zephyr.hex -v -rst
+  STM32_Programmer_CLI -c port=SWD mode=UR -w build/zephyr/zephyr.hex -v -rst
   ```
 
 For debugging, run OpenOCD on the host (`brew install open-ocd`, then `openocd -f board/stm32f769i-disco.cfg`), and connect the container's GDB to it:
