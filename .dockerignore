@@ -1,0 +1,5 @@
+# The build context is the repository root, but the image needs only docker/.
+# Allowlist: everything else (build/ trees, .git, resources/, private notes)
+# is never sent to the Docker daemon and can never end up in an image layer.
+*
+!docker/

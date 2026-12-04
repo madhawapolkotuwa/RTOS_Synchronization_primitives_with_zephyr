@@ -1,0 +1,17 @@
+# USB pass-through for flashing and debugging (Linux hosts and WSL2 only).
+# Docker Desktop on macOS cannot pass USB devices into containers: see
+# docker/Readme.md, "macOS".
+#
+#   docker compose -f compose.yaml -f compose.usb.yaml run --rm zephyr
+#
+# The bind mount makes every USB device node visible, including the ST-LINK
+# after it is unplugged and plugged back in (it gets a new node number). The
+# cgroup rule allows access to USB device nodes (character major 189) only.
+# The host still decides the node permissions: install docker/99-stlink.rules.
+
+services:
+  zephyr:
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    device_cgroup_rules:
+      - "c 189:* rmw"

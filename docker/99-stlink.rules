@@ -1,0 +1,18 @@
+# udev rule for the HOST (Linux or WSL2), not for the container.
+# Lets non-root users, including the container's "zephyr" user, open
+# STMicroelectronics ST-LINK debug probes (vendor ID 0483).
+#   STLINK-V2-1 (STM32F769I-DISCO, most Nucleo boards): 0483:374b
+#   STLINK-V3 (newer Nucleo/Discovery boards):          0483:374e, 374f, 3753, 3754
+#
+# Install:
+#   sudo cp docker/99-stlink.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Then unplug and replug the board.
+#
+# Another probe (J-Link, CMSIS-DAP, ...): add a line with its vendor ID (lsusb).
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374b", MODE="0666"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374e", MODE="0666"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374f", MODE="0666"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3753", MODE="0666"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="3754", MODE="0666"

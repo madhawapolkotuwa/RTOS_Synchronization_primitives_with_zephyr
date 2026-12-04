@@ -1,0 +1,20 @@
+// Optional: open the repo in VS Code with "Dev Containers: Reopen in Container".
+// It uses the same compose.yaml as the command line, so both see one image.
+// For USB flashing on Linux/WSL2, add "../compose.usb.yaml" to dockerComposeFile.
+{
+  "name": "RTOS Sync Primitives (Zephyr)",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "zephyr",
+  "workspaceFolder": "/workspace/apps/RTOS_Synchronization_primitives",
+  "overrideCommand": true,
+  "remoteUser": "zephyr",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "nordic-semiconductor.nrf-devicetree"
+      ]
+    }
+  }
+}

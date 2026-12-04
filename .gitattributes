@@ -1,0 +1,6 @@
+# Files that run inside the Linux container must keep LF line endings, even
+# when the repository is cloned on Windows with core.autocrlf=true.
+# (Scoped to these paths on purpose: it does not renormalise existing files.)
+docker/**           text eol=lf
+*.sh                text eol=lf
+compose*.yaml       text eol=lf

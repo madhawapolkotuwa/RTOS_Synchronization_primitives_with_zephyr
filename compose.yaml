@@ -1,0 +1,38 @@
+# Zephyr development container for the RTOS_Synchronization_primitives tutorials.
+#
+#   docker compose run --rm zephyr                  build (first time) and open a shell
+#   BOARD=nucleo_f429zi docker compose run --rm zephyr      same, for another board
+#
+# Linux / WSL2 with the board attached: add the USB override file
+#   docker compose -f compose.yaml -f compose.usb.yaml run --rm zephyr
+#
+# Full guide: docker/Readme.md
+
+name: rtos-sync
+
+services:
+  zephyr:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        # ---- Board family: change these (and rebuild) only when the new board
+        #      needs another toolchain, HAL or flash runner. ----
+        ZEPHYR_TOOLCHAINS: ${ZEPHYR_TOOLCHAINS:-arm-zephyr-eabi}
+        ZEPHYR_MODULES: ${ZEPHYR_MODULES:-cmsis hal_stm32}
+        FLASH_RUNNER: ${FLASH_RUNNER-openocd}
+    image: rtos-sync-zephyr:3.7.99-sdk0.16.8
+    environment:
+      # ---- Target board: the one value that changes for most boards. ----
+      BOARD: ${BOARD:-stm32f769i_disco}
+    volumes:
+      # The repository, at the path the tutorial READMEs expect.
+      - .:/workspace/apps/RTOS_Synchronization_primitives
+      # ccache survives `--rm`, so rebuilds after the first one are fast.
+      - ccache:/home/zephyr/.cache
+    working_dir: /workspace/apps/RTOS_Synchronization_primitives
+    stdin_open: true
+    tty: true
+
+volumes:
+  ccache:
