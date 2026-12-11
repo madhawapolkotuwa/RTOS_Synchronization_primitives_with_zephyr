@@ -246,7 +246,7 @@
     function runAction(a) {
       if (a[0] === "note") msg(a[1]);
       else {
-        log.add("— " + a[2]);
+        log.add("- " + a[2]);
         if (a[0] === "take") take(a[1]);
         else if (a[0] === "give") give(a[1], false);
         else if (a[0] === "isr") give(null, true);
