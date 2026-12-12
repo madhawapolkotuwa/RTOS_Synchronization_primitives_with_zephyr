@@ -274,6 +274,8 @@ Run `docker compose build`, then build with `-b nrf52840dk/nrf52840`. The board 
         ZEPHYR_MODULES: ${ZEPHYR_MODULES:-hal_espressif hal_xtensa}
         FLASH_RUNNER: ${FLASH_RUNNER-}          # empty: the board's own esp32 runner
     image: rtos-sync-zephyr:3.7.99-sdk0.16.8-esp32s3
+    environment:
+      BOARD: ${BOARD:-esp32s3_devkitc/esp32s3/procpu}
 ```
 
 Add the `west blobs fetch hal_espressif` line to the Dockerfile, add `/dev/ttyUSB0` to `compose.usb.yaml` (see Step 3), and run `docker compose build`. Then build with `-b esp32s3_devkitc/esp32s3/procpu`.
